@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية سنبلة الدولية - 2025</title>
+    <!-- تضمين الخطوط لتوفير مظهر مستقبلي وحديث -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ---------------------------------------------------- */
+        /* 1. المتغيرات والأساسيات */
+        /* ---------------------------------------------------- */
+        :root {
+            --primary-dark: #1a1a2e; /* خلفية داكنة (فضاء/أوبسيديان) */
+            --secondary-accent: #00FFFF; /* نيون سماوي (للتأثيرات الضوئية) */
+            --tertiary-neon: #39FF14; /* نيون أخضر رسمي */
+            --gold-neon: #FFD700; /* نيون ذهبي للفخامة */
+            --text-light: #e0e0e0;
+            --text-accent: #b0b0b0;
+            --header-height: 80px;
+        }
+
+        /* ---------------------------------------------------- */
+        /* 2. الأنماط العامة والتحسينات */
+        /* ---------------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.4s ease-out;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            direction: rtl;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at center, #2e2e4e 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-thumb { background-color: var(--secondary-accent); border-radius: 5px; border: 2px solid var(--primary-dark); }
+        ::-webkit-scrollbar-track { background: var(--primary-dark); }
+        ::selection { background: var(--secondary-accent); color: var(--primary-dark); }
+        p { font-size: 1.1rem; margin-bottom: 20px; }
+        ul { list-style-position: inside; padding-right: 10px; }
+        li { margin-bottom: 10px; }
+
+        /* ======== اللمسات السحرية الجديدة للشعار العلوي ======== */
+        .pre-header-logo-container {
+            padding: 20px 0;
+            text-align: center;
+            background: var(--primary-dark);
+            position: relative; /* ضروري لتأثير الشفق */
+            overflow: hidden; /* ضروري لتأثير الشفق */
+        }
+
+        .pre-header-logo {
+            max-height: 120px; /* الحجم الافتراضي لشاشات الكمبيوتر */
+            width: auto;
+            position: relative; /* لضمان ظهوره فوق تأثير الشفق */
+            z-index: 2;
+            filter: drop-shadow(0 0 12px var(--secondary-accent));
+            mix-blend-mode: multiply; /* لمزج الخلفية البيضاء */
+            animation: fadeIn 1.5s ease-out forwards, subtle-float 12s infinite alternate ease-in-out 1.5s;
+        }
+
+        /* تأثير الشفق القطبي المتحرك (اللمسة السحرية 1) */
+        .pre-header-logo-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: linear-gradient(100deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            opacity: 0.5;
+            transition: opacity 0.6s ease;
+            animation: aurora-scan 9s infinite linear;
+        }
+        
+        /* حركة الظهور التدريجي (اللمسة السحرية 2) */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* الحركة العائمة البطيئة جداً */
+        @keyframes subtle-float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        /* حركة شعاع الشفق القطبي */
+        @keyframes aurora-scan {
+            from { left: -100%; }
+            to { left: 100%; }
+        }
+
+        /* التفاعل المحسّن عند التمرير (اللمسة السحرية 3) */
+        .pre-header-logo-container:hover .pre-header-logo {
+            filter: drop-shadow(0 0 25px var(--gold-neon)) drop-shadow(0 0 10px var(--secondary-accent));
+            animation-play-state: paused; /* إيقاف الحركة العائمة للتركيز */
+        }
+        .pre-header-logo-container:hover::before {
+            opacity: 1; /* جعل تأثير الشفق أكثر وضوحاً */
+        }
+        /* ======== نهاية اللمسات السحرية ======== */
+
+        header {
+            background-color: rgba(26, 26, 46, 0.85); 
+            color: var(--text-light);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            height: var(--header-height);
+        }
+
+        .logo-section { display: flex; align-items: center; }
+        
+        .logo-section img {
+            width: 60px;
+            height: 60px;
+            margin-left: 15px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--secondary-accent);
+            box-shadow: 0 0 15px var(--secondary-accent);
+            animation: pulse-glow 4s infinite alternate ease-in-out;
+            transition: transform 0.3s ease, animation-duration 0.3s ease;
+        }
+
+        .logo-section img:hover {
+            animation-duration: 1.5s;
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 5px white;
+            }
+            100% {
+                box-shadow: 0 0 25px rgba(0, 255, 255, 1), 0 0 10px white;
+            }
+        }
+
+        .logo-section h1 { font-size: 1.4rem; margin-bottom: 5px; color: white; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 5px var(--secondary-accent); }
+
+        nav a { color: var(--text-light); text-decoration: none; margin-right: 25px; padding: 5px 10px; transition: all 0.3s; border-bottom: 2px solid transparent; font-weight: 400; font-size: 1.05rem; }
+        nav a:hover { color: var(--secondary-accent); border-bottom: 2px solid var(--secondary-accent); text-shadow: 0 0 5px var(--secondary-accent); transform: scale(1.1); }
+        
+        .cta-buttons a { display: inline-block; background: linear-gradient(45deg, var(--secondary-accent), #39FF14); color: #121212; text-decoration: none; padding: 15px 30px; margin: 15px 10px; border-radius: 5px; font-weight: 700; transition: all 0.4s; box-shadow: 0 0 15px rgba(0, 255, 255, 0.6); border: none; }
+        .cta-buttons a:hover { background: linear-gradient(45deg, #39FF14, var(--secondary-accent)); transform: scale(1.05); box-shadow: 0 0 25px rgba(0, 255, 255, 0.8); }
+
+        section { padding: 80px 5%; margin: 0 auto; max-width: 1300px; }
+        h2 { font-size: 2.5rem; color: var(--secondary-accent); text-align: center; margin-bottom: 50px; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); }
+        h2::after { content: '⌬'; display: block; font-size: 1.5rem; color: #39FF14; margin: 15px auto 0; font-weight: bold; }
+        h3 { font-size: 1.7rem; color: var(--text-light); margin-top: 30px; margin-bottom: 15px; border-right: 3px solid #39FF14; padding-right: 15px; font-weight: 700; }
+        h4 { font-size: 1.3rem; color: var(--secondary-accent); margin-top: 25px; margin-bottom: 10px; font-weight: 700; }
+        
+        #home { min-height: calc(100vh - var(--header-height)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.85)), url('https://e.top4top.io/p_3585zpzw25.jpg') center/cover no-repeat; }
+        #home h1 { font-size: 3.8rem; color: white; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 15px var(--secondary-accent); }
+        
+        .content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .card { background-color: rgba(40, 40, 60, 0.6); border-radius: 15px; padding: 30px; box-shadow: inset 0 0 5px rgba(0, 255, 255, 0.2), 0 0 15px rgba(0, 255, 255, 0.1); border: 1px solid rgba(0, 255, 255, 0.3); backdrop-filter: blur(8px); }
+        .card:hover { box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 255, 255, 0.7); transform: translateY(-8px) scale(1.02); }
+        .card img { max-width: 100%; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 0 15px rgba(0,0,0,0.5); }
+        
+        .leadership-box { background-color: #0d1a2d; color: white; border-left: 5px solid var(--secondary-accent); border-right: 5px solid var(--secondary-accent); box-shadow: 0 0 30px rgba(0, 255, 255, 0.4); font-family: 'Cairo', sans-serif; padding: 40px; margin-top: 50px; text-align: center; }
+        .leadership-box h3 { color: #39FF14; text-shadow: none; border: none; }
+        
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 40px; align-items: start; }
+        footer { background-color: #0d1a2d; color: var(--text-accent); padding: 50px 5%; font-size: 0.95rem; border-top: 2px solid var(--secondary-accent); }
+        footer a { color: var(--secondary-accent); transition: color 0.3s; text-decoration: none; }
+        footer a:hover { color: #39FF14; text-shadow: 0 0 5px #39FF14; }
+
+        .copyright {
+            text-align: center; margin-top: 40px; padding: 30px 20px;
+            border-top: 1px solid var(--tertiary-neon); border-bottom: 1px solid var(--tertiary-neon);
+            background-color: rgba(0, 0, 0, 0.4); color: var(--text-light);
+            font-size: 1.05rem; font-weight: 700; text-shadow: 0 0 8px var(--secondary-accent);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1); 
+        }
+        .copyright-symbol { color: var(--tertiary-neon); font-size: 1.5rem; margin-left: 10px; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px var(--tertiary-neon); }
+        
+        .gallery-image { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; border: 2px solid var(--secondary-accent); box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); }
+
+        .location-map {
+            width: 100%; height: 250px; border-radius: 10px;
+            border: 2px solid var(--secondary-accent);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            margin-top: 20px;
+            filter: invert(90%) hue-rotate(180deg);
+        }
+
+        .developer-section {
+            background: linear-gradient(135deg, rgba(18, 18, 30, 0.9), rgba(0, 0, 0, 0.95)); padding: 35px; border-radius: 15px;
+            border: 2px solid var(--gold-neon); 
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 25px rgba(57, 255, 20, 0.8), inset 0 0 15px rgba(255, 215, 0, 0.2);
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .developer-section h4 { 
+            color: var(--secondary-accent); font-size: 1.6rem; 
+            text-shadow: 0 0 10px var(--secondary-accent);
+            border-bottom: 3px solid var(--gold-neon); 
+            padding-bottom: 15px; margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif; font-weight: 700;
+        }
+        .developer-section p { 
+            font-family: 'Cairo', sans-serif; font-size: 1rem;
+            color: var(--text-light); line-height: 1.6; margin-bottom: 10px;
+        }
+        .developer-title {
+            color: var(--text-accent);
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .developer-name { 
+            font-size: 1.8rem; color: var(--gold-neon); font-weight: 900;
+            margin: 5px 0 20px; font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 12px var(--gold-neon), 0 0 25px rgba(255, 215, 0, 0.7); 
+            display: block; letter-spacing: 2px;
+        }
+        .digital-seal {
+            border: 1px dashed rgba(57, 255, 20, 0.4);
+            padding: 8px 12px;
+            margin: 20px auto;
+            color: var(--tertiary-neon);
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            max-width: fit-content;
+            border-radius: 5px;
+        }
+        .developer-section a {
+             color: var(--tertiary-neon); text-shadow: 0 0 8px var(--tertiary-neon);
+             font-weight: 700;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:nth-of-type(2) { transition-delay: 0.2s; }
+        .card:nth-of-type(3) { transition-delay: 0.4s; }
+
+        /* ======== التعديل الخاص بتجاوب الموقع ======== */
+        @media (max-width: 992px) {
+            header { flex-direction: column; height: auto; text-align: center; }
+            nav { margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center;}
+            nav a { margin: 5px 10px; }
+            #home h1 { font-size: 3rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .developer-section { order: -1; margin-top: 30px; }
+            .developer-section h4 { font-size: 1.4rem; }
+            .developer-section .developer-name { font-size: 1.5rem; }
+
+            /* === التعديل الجديد: تصغير الشعار العلوي على الشاشات الصغيرة === */
+            .pre-header-logo {
+                max-height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ======== الشعار العلوي باللمسات السحرية الجديدة ======== -->
+<div class="pre-header-logo-container">
+    <img src="https://h.top4top.io/p_3585dl2959.jpg" alt="شعار أكاديمية سنبلة الدولي الطولي" class="pre-header-logo">
+</div>
+
+<!-- 1. رأس الموقع (Header) -->
+    <header>
+        <div class="logo-section animate-on-scroll">
+            <img src="https://h.top4top.io/p_35854613s8.jpg" alt="شعار أكاديمية سنبلة الدولي المتحرك">
+            <div>
+                <h1>أكاديمية سنبلة الدولية</h1>
+                <span>2025</span>
+            </div>
+        </div>
+        <nav class="animate-on-scroll" style="transition-delay: 0.2s;">
+            <a href="#home">الرئيسية</a>
+            <a href="#about">عن الأكاديمية</a>
+            <a href="#programs">البرامج التدريبية</a>
+            <a href="#tot">إعداد المدربين (TOT)</a>
+            <a href="#innovation">الابتكار والجودة</a>
+            <a href="#gallery">معرض الصور</a>
+            <a href="#footer">اتصل بنا</a>
+        </nav>
+    </header>
+
+    <!-- 2. الصفحة الرئيسية (Homepage) -->
+    <section id="home">
+        <h1 class="animate-on-scroll">التدريب والتنمية لخدمة المجتمع</h1>
+        <p style="max-width: 800px;" class="animate-on-scroll" style="transition-delay: 0.2s;">أكاديمية سنبلة الدولية هي صرح تدريبي وتعليمي رائد، متخصص في تطوير المهارات وبناء القدرات البشرية، ويهدف إلى تمكين الأفراد والمؤسسات من خلال برامج تدريبية متقدمة، مبتكرة، وعملية.</p>
+        <div class="cta-buttons animate-on-scroll" style="transition-delay: 0.4s;">
+            <a href="#programs">استكشف برامجنا</a>
+            <a href="#tot">انضم لبرنامج TOT</a>
+        </div>
+    </section>
+
+    <!-- 3. من نحن (About Us) -->
+    <section id="about">
+        <h2 class="animate-on-scroll">الرؤية، الرسالة، والقيم</h2>
+
+        <div class="content-grid">
+            <div class="card animate-on-scroll">
+                <h3>الرسالة</h3>
+                <p>تلتزم الأكاديمية بتقديم برامج تدريبية عالية الجودة، وفق أفضل المعايير العالمية للتعليم والتطوير، ونعمل على تطوير المهارات العملية والفكرية للمشاركين، وتمكين الشباب العربي، ونقل المعرفة بأساليب مبتكرة.</p>
+            </div>
+            <div class="card animate-on-scroll">
+                <h3>الرؤية</h3>
+                <p>نسعى لأن نكون المرجع الأول للتدريب والتطوير في الوطن العربي من خلال تقديم برامج معتمدة ومتطورة، دمج التعلم الرقمي مع التدريب العملي، وتزويد المتدربين بالمهارات الضرورية للقيادة والتطوير المهني.</p>
+            </div>
+            <div class="card animate-on-scroll">
+                 <img src="https://l.top4top.io/p_3585qcqyi0.jpg" alt="قيم أكاديمية سنبلة" style="width:100%; border-radius:10px;">
+                <h3>القيم الأساسية</h3>
+                <ul>
+                    <li><strong>الاحترافية:</strong> تقديم تدريب عالي الجودة.</li>
+                    <li><strong>الابتكار والإبداع:</strong> تطوير برامج وأساليب جديدة.</li>
+                    <li><strong>الشمولية:</strong> تقديم برامج لجميع الفئات.</li>
+                    <li><strong>التعاون والشراكة:</strong> بناء شراكات فعالة.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="leadership-box animate-on-scroll">
+            <h3>مسؤول أكاديمية سنبلة الدولية</h3>
+            <p style="font-size: 1.4rem; color: #fff; font-weight: 700;">الدكتور خالد البازي الحسيني</p>
+            <p>"نؤمن في أكاديمية سنبلة بأن العنصر البشري هو المحرك الأقوى للتقدم. لذا، التزامنا يتركز في تزويدكم بأدوات القيادة الحقيقية التي تتيح لكم صناعة غد أفضل."</p>
+        </div>
+    </section>
+
+    <!-- 4. برامجنا التدريبية (Our Programs) -->
+    <section id="programs" style="background-color: #0d1a2d;">
+        <h2 class="animate-on-scroll">البرامج التدريبية الشاملة</h2>
+        <div class="content-grid">
+            <div class="card animate-on-scroll">
+                <img src="https://a.top4top.io/p_3585043il1.jpg" alt="دورة الموارد البشرية">
+                <h3>دورات الموارد البشرية (HR)</h3>
+                <p><strong>الهدف:</strong> تمكين المشاركين من إدارة وتنمية الموارد البشرية بفعالية، بما يعزز الأداء المؤسسي والشخصي.</p>
+
+<h4>الفوائد المتقدمة:</h4>
+                <p>اكتساب مهارات القيادة والتحفيز، التمكن من استخدام أدوات رقمية متقدمة، وتعزيز مهارات التخطيط الاستراتيجي.</p>
+            </div>
+            <div class="card animate-on-scroll">
+                <img src="https://b.top4top.io/p_3585ubxxy2.jpg" alt="دورة فن الأتيكيت والبروتوكول">
+                <h3>برامج فن الأتيكيت والبروتوكول</h3>
+                <p><strong>الهدف:</strong> تمكين المشاركين من إتقان فن التواصل الاجتماعي والمهني، وتعزيز مهارات التعامل الراقي والاحترافي.</p>
+                <h4>الفوائد المتقدمة:</h4>
+                <p>تحسين مهارات التواصل والثقة بالنفس، القدرة على التعامل مع المواقف بثقة واحترافية، وتطوير إدارة العلاقات.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TOT وإعداد المدربين (TOT & Certification) -->
+    <section id="tot">
+        <h2 class="animate-on-scroll">دورة إعداد المدربين (TOT)</h2>
+        <p class="animate-on-scroll" style="text-align:center; max-width: 900px; margin: -30px auto 50px;">إعداد مدربين محترفين قادرين على تقديم التدريب بأسلوب فعّال، مبتكر، وتفاعلي، مع القدرة على نقل المعرفة وبناء قدرات المشاركين العملية.</p>
+        
+        <div class="content-grid">
+            <div class="card animate-on-scroll">
+                <img src="https://c.top4top.io/p_3585ojk753.jpg" alt="ورشة عمل تدريب المدربين">
+                <h3>المحاضرات وورش العمل</h3>
+                <p>تشمل الدورة محاضرات نظرية موسعة حول أساليب التعلم الحديثة وتقنيات التعلم الرقمي، بالإضافة إلى ورش عمل تطبيقية لمحاكاة جلسات تدريبية واقعية.</p>
+            </div>
+            <div class="card animate-on-scroll">
+                <img src="https://d.top4top.io/p_3585wyrm74.jpg" alt="الأنشطة التفاعلية والتقييم">
+                <h3>الأنشطة والشهادات</h3>
+                <p>نعتمد على أنشطة تفاعلية وألعاب تعليمية، وكرنفال TOT السنوي لعرض المشاريع. في النهاية، يحصل المتدرب على شهادة معتمدة دوليًا تؤهله للعمل كمدرب محترف.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 6. الابتكار والجودة (Innovation & Quality) -->
+    <section id="innovation" style="background-color: #0d1a2d;">
+        <h2 class="animate-on-scroll">الابتكار، التكنولوجيا، وسياسات الجودة</h2>
+        <div class="content-grid">
+            <div class="card animate-on-scroll">
+                <h3>استخدام التكنولوجيا في التدريب</h3>
+                <p>نستخدم العروض التفاعلية، تطبيقات التعلم عن بعد، وأدوات تقييم الأداء الرقمية لضمان تجربة تعليمية غامرة وفعالة.</p>
+            </div>
+            <div class="card animate-on-scroll">
+                <h3>خطط وسياسات الجودة</h3>
+                <p>نلتزم بأعلى معايير الجودة عبر اعتماد معايير عالمية، اختيار مدربين أكفاء، وتصميم برامج تلبي احتياجات السوق.</p>
+            </div>
+             <div class="card animate-on-scroll">
+                <h3>أهداف الأكاديمية</h3>
+                <p>نعمل على بناء بيئة تعليمية مستدامة، تمكين الشباب العربي، وإقامة شراكات استراتيجية لدعم جودة التدريب في المنطقة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. معرض الصور (Gallery) -->
+    <section id="gallery">
+        <h2 class="animate-on-scroll">من فعالياتنا وورش العمل</h2>
+        <div class="content-grid">
+            <div class="card animate-on-scroll"><img src="https://f.top4top.io/p_35856cjh86.jpg" alt="صورة من فعاليات أكاديمية سنبلة 1" class="gallery-image"></div>
+            <div class="card animate-on-scroll"><img src="https://g.top4top.io/p_3585a98ke7.jpg" alt="صورة من فعاليات أكاديمية سنبلة 2" class="gallery-image"></div>
+            <div class="card animate-on-scroll"><img src="https://h.top4top.io/p_35854613s8.jpg" alt="صورة من فعاليات أكاديمية سنبلة 3" class="gallery-image"></div>
+        </div>
+    </section>
+
+    <!-- 8. تذييل الموقع (Footer) -->
+    <footer id="footer">
+        <div class="footer-grid">
+            <!-- عمود معلومات الاتصال والخريطة -->
+            <div>
+                <h4>وحدة الاتصال الفوري</h4>
+                <p><strong>العنوان:</strong> العراق، أربيل</p>
+                <p><strong>الهاتف:</strong> <a href="tel:+9647712107222">+964 771 210 7222</a></p>
+                <p><strong>البريد الإلكتروني:</strong> <a href="mailto:rtj4663@gmail.com">rtj4663@gmail.com</a></p>
+                <p style="margin-top: 15px; color: #39FF14; font-weight: 700;">مسؤول الأكاديمية: د. خالد البازي الحسيني</p>
+                <!-- الخريطة المدمجة -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d206234.7000100424!2d43.89965827725838!3d36.1911632733333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40072313e223d789%3A0xde1a7428812629fa!2sErbil%2C%2sErbil%20Governorate%2C%20Iraq!5e0!3m2!1sen!2sus!4v1675000000000!5m2!1sen!2sus" 
+                    class="location-map" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <!-- عمود الروابط السريعة -->
+            <div>
+                <h4>مستودع المعلومات</h4>
+                <a href="#about">الرؤية والقيادة</a><br>
+                <a href="#programs">مسارات الـ 2025</a><br>
+                <a href="#tot">نظام إعداد المدربين</a><br>
+                <a href="#">الشراكات والاعتمادات</a>
+            </div>
+
+            <!-- ======== قسم المطور المحدث والرسمي ======== -->
+            <div class="developer-section">
+                <h4>بصمة المهندس المعماري الرقمي</h4>
+                <p>تم تصميم وهندسة هذا النظام البيئي الرقمي لعام 2025 لتقديم أداء فائق وتجربة مستخدم استثنائية.</p>
+                
+                <span class="developer-title">المهندس المعماري الرئيسي ومُنظم النظم:</span>
+                <span class="developer-name">علي الجبوري</span>
+                
+                <div class="digital-seal">الختم الرقمي: AJ-SIA-2025-v1.0</div>
+
+                <p style="color: var(--text-accent); margin-top: 20px;">للاستفسارات المتعلقة بهندسة النظام:</p>
+                <a href="https://wa.me/9647828307442" target="_blank">تواصل عبر WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <span class="copyright-symbol">©</span> جميع الحقوق الفكرية والتطويرية محفوظة رسمياً لأكاديمية سنبلة الدولية للتدريب والتطوير لعام 2025.
+        </div>
+    </footer>
+
+    <!-- كود JavaScript لتفعيل الحركات عند التمرير -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            elementsToAnimate.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+  </html>
